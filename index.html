@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz 2026, Janeth!</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .container {
+            z-index: 10;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            border: 2px solid #ff00ea;
+            box-shadow: 0 0 30px #ff00ea;
+            max-width: 90%;
+        }
+        h1 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 10px #ff00ea; }
+        p { font-size: 1.2rem; margin-bottom: 20px; }
+        
+        /* Contenedor de fotos */
+        .fotos {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .fotos img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid white;
+            transition: transform 0.3s;
+        }
+        .fotos img:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Botón de música flotante */
+        #music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: #ff00ea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff00ea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        #music-btn:active { transform: scale(0.9); }
+
+        canvas { position: absolute; top: 0; left: 0; z-index: 1; }
+    </style>
+</head>
+<body>
+
+    <button id="music-btn">❤️</button>
+    <audio id="musica" src="musica.mp3" loop></audio>
+
+<div class="container">
+        <h1>¡Feliz Año Nuevo 2026!</h1>
+        <div class="verso">
+            <p><p style="font-style: italic; color: #ff99f3;"></p>JANETH SANTA CRUZ ESPIRITU</p>
+            <p style="font-style: italic; color: #ff99f3;">
+                "En cada línea de código y en cada día vivido,<br>
+                mi mejor proyecto siempre serás tú.<br>
+                Gracias por ser mi inicio y mi destino.<br>
+                ¡Por un 2026 eterno a tu lado! ❤️"
+            </p>
+            <p><strong>¡Te Amo!</strong></p>
+        </div>
+        
+        <div class="fotos">
+            <img src="foto1.jpg" alt="Nosotros 1">
+            <img src="foto2.jpg" alt="Nosotros 2">
+        </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+        // Lógica de la Música
+        const btn = document.getElementById('music-btn');
+        const audio = document.getElementById('musica');
+        let tocando = false;
+
+        btn.onclick = () => {
+            if(!tocando) {
+                audio.play();
+                btn.innerHTML = "🎵";
+            } else {
+                audio.pause();
+                btn.innerHTML = "❤️";
+            }
+            tocando = !tocando;
+        };
+
+        // Configuración de Fuegos Artificiales
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particula {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocidadX = Math.random() * 6 - 3;
+                this.velocidadY = Math.random() * 6 - 3;
+                this.vida = 100;
+            }
+            dibujar() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            actualizar() {
+                this.x += this.velocidadX;
+                this.y += this.velocidadY;
+                this.vida -= 2;
+            }
+        }
+
+        let particulas = [];
+        function explotar() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            for (let i = 0; i < 50; i++) {
+                particulas.push(new Particula(x, y, color));
+            }
+        }
+
+        function animar() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particulas.forEach((p, i) => {
+                if (p.vida <= 0) {
+                    particulas.splice(i, 1);
+                } else {
+                    p.actualizar();
+                    p.dibujar();
+                }
+            });
+            if (Math.random() < 0.05) explotar();
+            requestAnimationFrame(animar);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        animar();
+    </script>
+</body>
+</html>
